@@ -15,14 +15,18 @@ describe("Fortytwo provider", () => {
     expect(p.id).toBe("fortytwo");
     expect(p.auth.some(a => a.id === "api-key")).toBe(true);
     const rows = await p.staticCatalog.run({ config: {}, env: {} });
-    expect(rows.provider.models[0]).toMatchObject({ id: "qwen/qwen3.8-27b", contextWindow: 262144 });
+    expect(rows.provider.models.map(m => [m.id, m.contextWindow, m.maxTokens, m.cost])).toEqual([
+      ["fortytwo/laser-blue", 1048576, 393216, { input: 0.225, output: 0.9, cacheRead: 0.004, cacheWrite: 0 }],
+      ["deepseek/deepseek-v4.1-flash-1214", 1048576, 393216, { input: 0.15, output: 0.6, cacheRead: 0.003, cacheWrite: 0 }],
+      ["qwen/qwen4-35b-a3b", 1048576, 131072, { input: 0.06, output: 0.36, cacheRead: 0.003, cacheWrite: 0 }],
+    ]);
     expect(manifest.modelCatalog.discovery.fortytwo).toBe("refreshable");
   });
   it("onboards a connection without copying catalogue rows or replacing an existing default", () => {
     const cfg = applyConfig({ agents: { defaults: { model: { primary: "other/model" } } } });
     expect(cfg.models.providers.fortytwo.models).toEqual([]);
     expect(cfg.agents.defaults.model.primary).toBe("other/model");
-    expect(applyConfig({}).agents.defaults.model.primary).toBe("fortytwo/qwen/qwen3.8-27b");
+    expect(applyConfig({}).agents.defaults.model.primary).toBe("fortytwo/fortytwo/laser-blue");
   });
   it("applies attribution on inference and keeps credentials and cancellation", () => {
     const p = registered(); const stream = vi.fn(() => "stream");
@@ -37,14 +41,18 @@ describe("Fortytwo provider", () => {
     expect(new Headers(fortytwoHeaders("http")).get("x-title")).toBe("OpenClaw");
     expect(p.wrapStreamFn({ provider: "other", streamFn: stream })).toBeUndefined();
   });
-  it("offers only the qualified reasoning ladder", () => {
-    const compat = manifest.modelCatalog.providers.fortytwo.models[0].compat;
-    expect(compat.thinkingLevels).toEqual(["off", "low", "medium", "xhigh"]);
-    expect(compat.reasoningEffortMap.off).toBe("none");
-  });
 });
 
 const seed = manifest.modelCatalog.providers.fortytwo;
-it.each([["off", "none"], ["low", "low"], ["medium", "medium"], ["xhigh", "xhigh"]])("SDK maps %s to wire effort %s", (level, expected) => {
-  expect(resolveOpenAIRequestReasoning({ ...seed.models[0], provider: "fortytwo", api: seed.api, baseUrl: seed.baseUrl }, level).effort).toBe(expected);
-});
+for (const model of seed.models) {
+  it.each(["off", "minimal", "low", "medium", "high", "xhigh", "max"])(
+    `${model.id} maps %s to a supported wire effort`, (level) => {
+      const expected = level === "off" ? "none" : level;
+      expect(model.compat.thinkingLevels).toContain(level);
+      expect(model.compat.supportedReasoningEfforts).toContain(expected);
+      expect(resolveOpenAIRequestReasoning({
+        ...model, provider: "fortytwo", api: seed.api, baseUrl: seed.baseUrl,
+      }, level).effort).toBe(expected);
+    },
+  );
+}

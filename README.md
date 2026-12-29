@@ -26,7 +26,7 @@ Paste the key when prompted. OpenClaw stores it in an auth profile. You can also
 
 ## Select the model
 
-Onboarding selects `fortytwo/qwen/qwen3.8-27b` when no default model is already configured. Refresh the available models:
+Onboarding selects `fortytwo/fortytwo/laser-blue` when no default model is already configured. The first `fortytwo/` selects the provider. The API model ID is `fortytwo/laser-blue`. Refresh the available models:
 
 ```sh
 openclaw models list --refresh --provider fortytwo
@@ -35,16 +35,18 @@ openclaw models list --refresh --provider fortytwo
 To select Fortytwo for an agent turn:
 
 ```sh
-openclaw agent --agent main --model fortytwo/qwen/qwen3.8-27b --message "Hello" --thinking medium
+openclaw agent --agent main --model fortytwo/fortytwo/laser-blue --message "Hello" --thinking medium
 ```
 
 ## Models
 
 | Model ID | Name | Context (tokens) | Max output (tokens) | Input | Input price (USD / 1M tokens) | Output price (USD / 1M tokens) | Cached input price (USD / 1M tokens) |
 |---|---|---|---|---|---|---|---|
-| `qwen/qwen3.8-27b` | Qwen3.8 27B | 262,144 | 235,929 | text, image | 0.425 | 2.55 | 0.085 |
+| `fortytwo/laser-blue` | Laser Blue | 1,048,576 | 393,216 | text, image | 0.225 | 0.9 | 0.004 |
+| `deepseek/deepseek-v4.1-flash-1214` | DeepSeek V4.1 Flash 1214 | 1,048,576 | 393,216 | text, image | 0.15 | 0.6 | 0.003 |
+| `qwen/qwen4-35b-a3b` | Qwen4 35B-A3B | 1,048,576 | 131,072 | text, image | 0.06 | 0.36 | 0.003 |
 
-Current models: [Models](https://docs.fortytwo.network/docs/models). Current prices: [Pricing](https://docs.fortytwo.network/docs/pricing).
+Prices are standard rates before promotions. Current models: [Models](https://docs.fortytwo.network/docs/models). Current prices: [Pricing](https://docs.fortytwo.network/docs/pricing).
 
 The model list refreshes from your Fortytwo account. Image input supports PNG and JPEG.
 
@@ -55,7 +57,7 @@ Use `--thinking` for an agent turn. The default is **medium**.
 | OpenClaw level | Sent to the API as `reasoning_effort` |
 |---|---|
 | off | `none`: reasoning is turned off |
-| low, medium, xhigh | the same value |
+| minimal, low, medium, high, xhigh, max | the same value |
 
 Reasoning tokens count against the output limit.
 

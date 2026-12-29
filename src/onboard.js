@@ -1,7 +1,7 @@
 import { createProviderConnectionPresetAppliers } from "openclaw/plugin-sdk/provider-onboard";
 import manifest from "../openclaw.plugin.json" with { type: "json" };
 
-export const DEFAULT_MODEL = "fortytwo/qwen/qwen3.8-27b";
+export const DEFAULT_MODEL = `fortytwo/${manifest.modelCatalog.providers.fortytwo.defaultModel}`;
 export const { applyConfig } = createProviderConnectionPresetAppliers({
   primaryModelRef: DEFAULT_MODEL,
   resolveParams: () => ({

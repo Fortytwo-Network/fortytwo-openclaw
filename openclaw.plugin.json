@@ -27,22 +27,22 @@
       "fortytwo": {
         "baseUrl": "https://api.fortytwo.network/v1",
         "api": "openai-completions",
-        "defaultModel": "qwen/qwen3.8-27b",
+        "defaultModel": "fortytwo/laser-blue",
         "models": [
           {
-            "id": "qwen/qwen3.8-27b",
-            "name": "Qwen3.8 27B",
+            "id": "fortytwo/laser-blue",
+            "name": "Laser Blue",
             "reasoning": true,
             "input": [
               "text",
               "image"
             ],
-            "contextWindow": 262144,
-            "maxTokens": 235929,
+            "contextWindow": 1048576,
+            "maxTokens": 393216,
             "cost": {
-              "input": 0.425,
-              "output": 2.55,
-              "cacheRead": 0.085,
+              "input": 0.225,
+              "output": 0.9,
+              "cacheRead": 0.004,
               "cacheWrite": 0
             },
             "compat": {
@@ -52,18 +52,114 @@
               "maxTokensField": "max_tokens",
               "supportedReasoningEfforts": [
                 "none",
+                "minimal",
                 "low",
                 "medium",
-                "xhigh"
+                "high",
+                "xhigh",
+                "max"
               ],
               "reasoningEffortMap": {
                 "off": "none"
               },
               "thinkingLevels": [
                 "off",
+                "minimal",
                 "low",
                 "medium",
-                "xhigh"
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "defaultThinkingLevel": "medium"
+            }
+          },
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214",
+            "name": "DeepSeek V4.1 Flash 1214",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 393216,
+            "cost": {
+              "input": 0.15,
+              "output": 0.6,
+              "cacheRead": 0.003,
+              "cacheWrite": 0
+            },
+            "compat": {
+              "supportsStore": false,
+              "supportsReasoningEffort": true,
+              "supportsUsageInStreaming": true,
+              "maxTokensField": "max_tokens",
+              "supportedReasoningEfforts": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "reasoningEffortMap": {
+                "off": "none"
+              },
+              "thinkingLevels": [
+                "off",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "defaultThinkingLevel": "medium"
+            }
+          },
+          {
+            "id": "qwen/qwen4-35b-a3b",
+            "name": "Qwen4 35B-A3B",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 131072,
+            "cost": {
+              "input": 0.06,
+              "output": 0.36,
+              "cacheRead": 0.003,
+              "cacheWrite": 0
+            },
+            "compat": {
+              "supportsStore": false,
+              "supportsReasoningEffort": true,
+              "supportsUsageInStreaming": true,
+              "maxTokensField": "max_tokens",
+              "supportedReasoningEfforts": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "reasoningEffortMap": {
+                "off": "none"
+              },
+              "thinkingLevels": [
+                "off",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
               ],
               "defaultThinkingLevel": "medium"
             }
